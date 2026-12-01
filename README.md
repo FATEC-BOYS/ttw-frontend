@@ -11,6 +11,12 @@ A regra de negócio fica toda na API ([ttw-backend](https://github.com/FATEC-BOY
 
 Os dados do desafio são fictícios.
 
+## Vídeo da solução
+
+[![Vídeo de 87 segundos explicando a solução (clique para assistir)](https://raw.githubusercontent.com/FATEC-BOYS/ttw-backend/main/docs/video-capa.jpg)](https://github.com/FATEC-BOYS/ttw-backend/blob/main/docs/ttw-pre-conciliacao.mp4)
+
+O vídeo fica no repositório do backend, junto com a explicação completa das decisões.
+
 ## Como rodar
 
 Requer Node 20.19+ e a API rodando (no backend: `make api`).
