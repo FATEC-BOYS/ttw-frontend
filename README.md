@@ -4,6 +4,13 @@ Tela para o financeiro conferir a pré-conciliação do mês: envia os CSVs do C
 
 A regra de negócio fica toda na API ([ttw-backend](https://github.com/FATEC-BOYS/ttw-backend)). Este front só envia os arquivos e apresenta o resultado.
 
+## Em produção
+
+- **Tela:** https://ttw-frontend-eight.vercel.app. Clique em "Usar os arquivos do desafio" para ver o resultado sem enviar nada.
+- **API:** https://ttw-backend-sigma.vercel.app (documentação em [/docs](https://ttw-backend-sigma.vercel.app/docs)).
+
+Os dados do desafio são fictícios.
+
 ## Como rodar
 
 Requer Node 20.19+ e a API rodando (no backend: `make api`).
