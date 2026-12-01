@@ -1,0 +1,716 @@
+/* ------------------------------------------------------------------
+   Tokens visuais. Cores e fontes da marca ficam só aqui: trocar a
+   identidade é trocar estas variáveis.
+   ------------------------------------------------------------------ */
+/* Paleta da identidade TTW (Sauê Studio / 100 Porcento Design):
+   oliva 3D451F, areia C7A878, branco, D4D6CC, F5EDE3, A3ABAD, EDEDF0.
+   Os estados de conciliação usam os tons das marcas do grupo
+   (verde VeryLatin, ocre Selections) e um tijolo para "Não". */
+:root {
+  --oliva: #3d451f;
+  --areia: #c7a878;
+  --areia-clara: #f5ede3;
+
+  --papel: #ededf0;
+  --superficie: #ffffff;
+  --tinta: #262b17;
+  --tinta-suave: #5e6356;
+  --linha: #d4d6cc;
+  --acao: var(--oliva);
+  --acao-texto: #ffffff;
+
+  --sim: #215c40;
+  --parcial: #a3812f;
+  --nao: #9e3b2f;
+  --sim-fundo: #e2ece5;
+  --parcial-fundo: var(--areia-clara);
+  --nao-fundo: #f4e3df;
+
+  --fonte: "Nunito Sans", system-ui, sans-serif;
+  --fonte-titulo: "Fraunces Variable", Georgia, serif;
+  --raio-pequeno: 4px;
+  --raio: 8px;
+  --largura: 1240px;
+  --foco: 0 0 0 3px color-mix(in srgb, var(--acao) 35%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pagina {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+/* Topo ------------------------------------------------------------- */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  /* Faixa oliva ocupando a largura toda, com o conteúdo alinhado à coluna. */
+  margin: 0 calc(50% - 50vw);
+  padding: 18px max(24px, calc(50vw - var(--largura) / 2 + 24px));
+  background: var(--oliva);
+  color: var(--areia);
+}
+
+.marca {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.marca span {
+  font-family: var(--fonte);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--areia-clara);
+  margin-left: 12px;
+}
+
+.topo .botao-principal {
+  background: var(--areia);
+  color: var(--oliva);
+}
+
+.topo .botao-principal:not(:disabled):hover {
+  background: color-mix(in srgb, var(--areia) 85%, white);
+}
+
+.topo .botao-secundario {
+  border-color: var(--areia);
+  color: var(--areia);
+}
+
+.topo .botao-secundario:not(:disabled):hover {
+  background: color-mix(in srgb, var(--areia) 15%, transparent);
+}
+
+.topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Botões ----------------------------------------------------------- */
+.botao {
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.botao-principal {
+  background: var(--acao);
+  color: var(--acao-texto);
+}
+
+.botao-principal:not(:disabled):hover {
+  background: color-mix(in srgb, var(--acao) 85%, black);
+}
+
+.botao-secundario {
+  background: transparent;
+  border-color: var(--acao);
+  color: var(--acao);
+}
+
+.botao-secundario:not(:disabled):hover {
+  background: color-mix(in srgb, var(--acao) 8%, transparent);
+}
+
+/* Mensagens -------------------------------------------------------- */
+.erro {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--nao);
+  background: var(--nao-fundo);
+  border-radius: var(--raio-pequeno);
+}
+
+.carregando,
+.vazio {
+  margin-top: 24px;
+  color: var(--tinta-suave);
+}
+
+/* Envio de arquivos ----------------------------------------------- */
+.envio {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.envio h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--oliva);
+}
+
+.envio-ajuda {
+  margin-top: 6px;
+  max-width: 68ch;
+  color: var(--tinta-suave);
+}
+
+.envio-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.campo-arquivo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--linha);
+  border-radius: var(--raio);
+}
+
+.campo-arquivo-escolhido {
+  border-style: solid;
+  border-color: var(--sim);
+  background: var(--sim-fundo);
+}
+
+.campo-titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.campo-botao {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid var(--acao);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--acao);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.campo-botao:hover {
+  background: color-mix(in srgb, var(--acao) 8%, var(--superficie));
+}
+
+.campo-input:focus-visible + .campo-botao {
+  box-shadow: var(--foco);
+}
+
+.campo-rotulo {
+  font-weight: 600;
+}
+
+.campo-detalhe {
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+.campo-nome {
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.envio-acoes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.envio-requisito {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+/* Resumo e faixas ------------------------------------------------- */
+/* A moldura com entalhe em "V" no topo é o grafismo da marca TTW. */
+.resumo {
+  --entalhe: 18px;
+  position: relative;
+  margin-top: 48px;
+  padding: 36px 32px 28px;
+  background: var(--superficie);
+  border: 1px solid var(--areia);
+}
+
+.resumo::before,
+.resumo::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 64px;
+  width: 0;
+  height: 0;
+  border-left: var(--entalhe) solid transparent;
+  border-right: var(--entalhe) solid transparent;
+}
+
+.resumo::before {
+  border-top: var(--entalhe) solid var(--areia);
+}
+
+.resumo::after {
+  top: -2px;
+  border-top: var(--entalhe) solid var(--papel);
+}
+
+.resumo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--oliva);
+}
+
+.resumo-texto {
+  margin-top: 12px;
+  max-width: 62ch;
+  font-size: 1.15rem;
+}
+
+.resumo-origem {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+.cor-sim { color: var(--sim); }
+.cor-parcial { color: var(--parcial); }
+.cor-nao { color: var(--nao); }
+
+.faixas {
+  display: grid;
+  gap: 20px;
+  margin: 32px 0 0;
+}
+
+.faixa {
+  margin: 0;
+}
+
+.faixa-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.faixa-conta {
+  font-weight: 700;
+}
+
+.faixa-total {
+  color: var(--tinta-suave);
+}
+
+.faixa-trilho {
+  display: flex;
+  gap: 3px;
+  height: 56px;
+}
+
+.trecho {
+  flex-basis: 0;
+  min-width: 10px;
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.trecho:hover {
+  filter: brightness(1.12);
+}
+
+.trecho-sim { background: var(--sim); }
+.trecho-parcial { background: var(--parcial); }
+.trecho-nao {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--nao) 0 6px,
+    color-mix(in srgb, var(--nao) 78%, white) 6px 9px
+  );
+}
+
+.trecho-selecionado {
+  transform: scaleY(1.18);
+  box-shadow: 0 0 0 2px var(--superficie), 0 0 0 4px var(--tinta);
+}
+
+.faixa-dica {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--tinta-suave);
+}
+
+/* Abas e filtros ------------------------------------------------- */
+.detalhes {
+  margin-top: 48px;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.aba {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+
+.aba[aria-selected="true"] {
+  color: var(--tinta);
+  border-bottom-color: var(--acao);
+}
+
+.filtro-n {
+  font-weight: 400;
+  color: var(--tinta-suave);
+  margin-left: 2px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+
+.filtro-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filtro {
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--superficie);
+}
+
+.filtro[aria-pressed="true"] .filtro-n {
+  color: inherit;
+}
+
+.filtro-sim[aria-pressed="true"] { background: var(--sim); border-color: var(--sim); }
+.filtro-parcial[aria-pressed="true"] { background: var(--parcial); border-color: var(--parcial); }
+.filtro-nao[aria-pressed="true"] { background: var(--nao); border-color: var(--nao); }
+
+.busca input {
+  width: min(360px, 100%);
+  padding: 7px 12px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+}
+
+/* Tabelas -------------------------------------------------------- */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+  font-size: 0.925rem;
+}
+
+.tabela th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--linha);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 12px;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela .ids {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela .descricao {
+  min-width: 180px;
+  max-width: 28ch;
+}
+
+.tabela .motivo {
+  color: var(--tinta-suave);
+  min-width: 34ch;
+  max-width: 64ch;
+}
+
+.tabela .sub {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+.linha-ativa td {
+  background: color-mix(in srgb, var(--acao) 9%, var(--superficie));
+}
+
+.linha-descartada td {
+  color: var(--tinta-suave);
+}
+
+.selo {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 3px 10px;
+  border-radius: var(--raio-pequeno);
+  border-left: 4px solid;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.selo-significado {
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+.selo-sim { color: var(--sim); background: var(--sim-fundo); border-color: var(--sim); }
+.selo-parcial { color: #8a5f08; background: var(--parcial-fundo); border-color: var(--parcial); }
+.selo-nao { color: var(--nao); background: var(--nao-fundo); border-color: var(--nao); }
+
+/* Alertas -------------------------------------------------------- */
+.alertas {
+  display: grid;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.alertas-grupo h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.alertas-grupo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alertas-grupo li {
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-left-width: 4px;
+  border-radius: var(--raio-pequeno);
+}
+
+.alertas-alta li { border-left-color: var(--nao); }
+.alertas-media li { border-left-color: var(--parcial); }
+.alertas-info li { border-left-color: var(--tinta-suave); }
+
+.alerta-tipo {
+  font-weight: 700;
+}
+
+.alerta-mensagem {
+  margin-top: 2px;
+  max-width: 90ch;
+}
+
+.alerta-refs {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+/* Celular: tabelas viram fichas --------------------------------- */
+@media (max-width: 760px) {
+  .pagina {
+    padding: 0 16px 48px;
+  }
+
+  .marca span {
+    display: block;
+    margin-left: 0;
+  }
+
+  .envio {
+    padding: 20px;
+  }
+
+  .resumo {
+    padding: 28px 18px 20px;
+  }
+
+  .resumo::before,
+  .resumo::after {
+    left: 32px;
+  }
+
+  .faixa-trilho {
+    height: 44px;
+  }
+
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela {
+    border: 0;
+    background: none;
+  }
+
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tr {
+    margin-bottom: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 8px 4px;
+  }
+
+  .tabela td {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 0;
+  }
+
+  .tabela td::before {
+    content: attr(data-rotulo);
+    color: var(--tinta-suave);
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .tabela .num {
+    text-align: left;
+  }
+
+  .tabela .descricao,
+  .tabela .motivo {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .busca,
+  .busca input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
